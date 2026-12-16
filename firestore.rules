@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Trainer's Google account(s). Must match TRAINERS in index.html.
+    function isTrainer() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['raonshrey@gmail.com'];
+    }
+    // The signed-in client whose email is this document's id.
+    function isClient(email) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == email;
+    }
+
+    match /clients/{email} {
+      // Client sees only their own plan; trainer sees everyone and is the only one who adds, edits or removes plans.
+      allow read: if isTrainer() || isClient(email);
+      allow write: if isTrainer();
+
+      // Meal ticks: only the client writes them; trainer can read.
+      match /log/{id} {
+        allow read: if isTrainer() || isClient(email);
+        allow write: if isClient(email);
+      }
+
+      // Daily notes: client writes "<date>_me", trainer writes "<date>_coach"; both can read.
+      match /notes/{id} {
+        allow read: if isTrainer() || isClient(email);
+        allow write: if (isClient(email) && id.matches('.*_me$'))
+                     || (isTrainer() && id.matches('.*_coach$'));
+      }
+    }
+
+    // Plan templates: trainer only.
+    match /templates/{id} {
+      allow read, write: if isTrainer();
+    }
+  }
+}
