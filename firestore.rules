@@ -6,7 +6,7 @@ service cloud.firestore {
     function isTrainer() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['raonshrey@gmail.com'];
+        && request.auth.token.email.lower() in ['bantymasih16@gmail.com'];
     }
     // The signed-in client whose email is this document's id.
     function isClient(email) {
@@ -31,6 +31,14 @@ service cloud.firestore {
         allow read: if isTrainer() || isClient(email);
         allow write: if (isClient(email) && id.matches('.*_me$'))
                      || (isTrainer() && id.matches('.*_coach$'));
+      }
+    }
+
+    // People tracking on their own (no trainer): private to themselves, trainer cannot see them.
+    match /solo/{email} {
+      allow read, write: if isClient(email);
+      match /{sub=**} {
+        allow read, write: if isClient(email);
       }
     }
 
