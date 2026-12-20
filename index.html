@@ -2,522 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#204b36">
 <title>Diet tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#1d1a17,#f3eee8);--mute:light-dark(#6b635b,#a89f95);--line:light-dark(#e7e1db,#2e2722);--card:light-dark(#faf7f4,#1e1915);--band:light-dark(#c8361f,#8e2413);--acc:#f2b705;--ok:light-dark(#0f6e63,#3fb8a6);--bad:light-dark(#a3271a,#ff8a76)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
-h2{font-size:24px;margin:26px 0 10px}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
-button:disabled{cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,textarea,select{font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px}
-textarea[readonly]{background:var(--card)}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-[hidden]{display:none!important}
-.muted{color:var(--mute)}
-.pri{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* header band */
-.band{background:var(--band);color:#fff;padding:18px 0 0}
-.band h1{font-size:clamp(32px,8vw,46px);font-weight:800}
-.sub{opacity:.85;margin:6px 0 16px;font-size:15px}
-.topbar{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin-bottom:6px}
-.link{background:none;border:0;color:#fff;opacity:.85;font-size:14px;text-decoration:underline;padding:0;min-height:36px}
-.role{font-size:14px;opacity:.8}
-.dnav{display:flex;align-items:center;gap:8px}
-.dnav button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;width:44px;padding:0;font-size:22px}
-.dnav button:disabled{opacity:.35}
-.dlabel{flex:1;text-align:center;font-weight:600;font-size:17px}
-.prog{margin:18px 0}
-.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(40px,12vw,64px);line-height:1}
-.big small{font-size:18px;font-weight:700;opacity:.85;margin-left:6px}
-.bar{height:12px;border-radius:6px;background:rgba(0,0,0,.25);margin-top:12px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
-nav{display:flex;gap:4px}
-nav button{flex:1;border:0;border-radius:12px 12px 0 0;background:transparent;color:#fff;font-weight:600;opacity:.8}
-nav button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 18px}
-.kpis b{display:block;font-family:Archivo,sans-serif;font-size:clamp(30px,8vw,44px);line-height:1.05}
-.kpis span{font-size:13px;opacity:.85}
-section{padding:8px 0 56px}
-.status{font-size:14px;color:var(--mute);padding-top:10px}
-.status:empty{display:none}
-</style>
+<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<style>
-.gate{position:fixed;inset:0;z-index:9;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px;text-align:center}
-.gate h1{font-size:clamp(36px,10vw,52px);margin:0 0 10px}
-.gate p{opacity:.9;margin:0 auto 22px;max-width:30em}
-.gate button{background:#fff;color:#1d1a17;border:0;font-weight:600;padding:0 22px}
-.gbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.gate .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
-</style>
-<div class="gate" id="gate"><div><h1>Diet tracker</h1><p id="gmsg">Loading…</p><div class="gbtns"><button id="gbtn" hidden>Sign in with Google</button><button id="gbtn2" class="ghost" hidden></button></div></div></div>
+<!-- ============ SIGN-IN ============ -->
+<div class="gate" id="gate"><div class="in">
+ <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></div>
+ <h1>Diet tracker</h1>
+ <p class="tag">Your nutrition plan and daily progress, together in one place.</p>
+ <ol class="steps" id="gsteps">
+  <li><b>1</b><span>Your coach sets your meals for the day. No typing what you ate.</span></li>
+  <li><b>2</b><span>After each meal, tap <strong>Done</strong>, <strong>Swapped</strong> or <strong>Missed</strong>.</span></li>
+  <li><b>3</b><span>You and your coach both see your streak and progress.</span></li>
+ </ol>
+ <p id="gmsg">Loading…</p>
+ <div class="btnrow"><button class="w" id="gbtn" hidden></button><button class="ghost" id="gbtn2" hidden></button></div>
+</div></div>
 
-<!-- TRAINER HOME -->
+<!-- ============ HOW IT WORKS ============ -->
+<div class="intro" id="intro" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ititle">
+ <div class="art" id="iart"></div>
+ <h3 id="ititle"></h3>
+ <div id="ibody"></div>
+ <div class="dots" id="idots"></div>
+ <div class="btnrow"><button id="iskip">Skip</button><button class="pri" id="inext">Next</button></div>
+</div></div>
+
+<!-- ============ TRAINER HOME ============ -->
 <div id="home" hidden>
-<style>
-#clist,#tlist{list-style:none;margin:0;padding:0}
-#tlist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-#tlist li span{flex:1}
-#tlist .rm{color:var(--bad)}
-.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 0;background:none}
-.crow .nm{font-weight:600;font-size:17px}
-.crow .pc{font-family:Archivo,sans-serif;font-weight:800;font-size:26px;align-self:center;grid-row:span 2}
-.crow .meta{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-.crow .mbar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.crow .mbar i{display:block;height:100%;background:var(--ok)}
-.flag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--bad);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
-.addf{display:grid;gap:10px;margin-top:6px}
-.addf .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
-td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
-td.n{font-variant-numeric:tabular-nums;font-weight:600}
-tr.go{cursor:pointer}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:400}}
-</style>
 <header class="band"><div class="wrap">
- <div class="topbar"><span class="role">Trainer</span><button class="link out">Sign out</button></div>
- <h1>Your clients</h1>
- <p class="sub">Who's sticking to the plan, and who needs a nudge</p>
- <div class="kpis"><div><b id="k1">0</b><span>clients</span></div><div><b id="k2">–</b><span>avg on plan, 7 days</span></div><div><b id="k3">0</b><span>need attention</span></div></div>
- <nav id="hnav"><button data-h="list" aria-current="true">Clients</button><button data-h="compare">Compare</button></nav>
+ <div class="topbar"><div class="brand"><span class="brandmark"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><span>Diet tracker<small>Nutrition workspace</small></span></div><span class="role-label">Trainer</span><span class="sp"></span><button class="ib" data-help aria-label="How it works"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></button><button class="ib theme-toggle" aria-label="Change colour theme" title="Change colour theme"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button><button class="ib txt out">Sign out</button></div>
+ <h1 id="home-title">Client overview</h1>
+ <p class="sub">Monitor adherence and support your clients.</p>
 </div></header>
-<section id="h-list"><div class="wrap">
- <div class="status" id="hstatus">Loading clients…</div>
- <ul id="clist"></ul>
- <h2>Add a client</h2>
- <form class="addf" id="addf">
-  <div class="row"><input id="aname" placeholder="Name" required><input id="aemail" type="email" placeholder="Their Google / Gmail address" required></div>
-  <select id="asrc" aria-label="Starting plan"></select>
-  <button class="pri" type="submit">Add client</button>
-  <div class="muted" id="amsg" style="font-size:14px">They sign in with this Google account. You can customise their plan right after adding.</div>
- </form>
- <h2>Plan templates</h2>
- <p class="muted" style="margin:0 0 6px">Reusable plans to start new clients from. Save one from any client's Plan tab.</p>
- <ul id="tlist"></ul>
-</div></section>
-<section id="h-compare" hidden><div class="wrap">
- <h2>All clients side by side</h2>
- <p class="muted" style="margin:0 0 12px">Sorted by the last 7 days, lowest first. Days with nothing logged count as off plan. Tap a row to open.</p>
- <table class="stack"><thead><tr><th>Client</th><th>7 days</th><th>28 days</th><th>Streak</th><th>Last logged</th><th>Most missed</th></tr></thead><tbody id="cmp"></tbody></table>
-</div></section>
+<main><div class="wrap lift">
+ <div class="kpis"><div class="kpi"><b id="k1">0</b><span>clients</span></div><div class="kpi"><b id="k2">–</b><span>avg on plan, 7 days</span></div><div class="kpi warn"><b id="k3">0</b><span>need attention</span></div></div>
+
+ <section id="h-list" class="home-layout">
+ <div class="client-panel"><div class="section-heading"><h2>Clients</h2><span id="client-count" class="muted"></span></div>
+ <div class="client-tools"><input id="client-search" type="search" placeholder="Search clients" aria-label="Search clients"><select id="client-filter" aria-label="Filter clients"><option value="all">All clients</option><option value="attention">Needs attention</option><option value="track">On track</option></select></div>
+  <div class="status" id="hstatus">Loading clients…</div>
+  <ul id="clist"></ul></div>
+  <aside class="home-side"><section class="side-panel"><h2>Add a client</h2>
+  <form class="card form" id="addf">
+   <div class="row"><input id="aname" placeholder="Name" required autocomplete="off"><input id="aemail" type="email" placeholder="Their Google / Gmail address" required autocomplete="off"></div>
+   <select id="asrc" aria-label="Starting plan"></select>
+   <button class="pri" type="submit">Add client</button>
+   <div class="muted" id="amsg" style="font-size:14px">They sign in with this Google account. You'll set their plan right after adding.</div>
+  </form></section>
+  <section class="side-panel"><h2>Plan templates</h2>
+  <div class="card">
+   <p class="muted" style="margin:0 0 4px;font-size:14px">Reusable plans to start new clients from. Save one from any client's Plan tab.</p>
+   <ul id="tlist"></ul>
+  </div></section></aside>
+ </section>
+
+ <section id="h-compare" hidden>
+  <h2>On plan, last 7 days</h2>
+  <div class="card"><div class="rank" id="rank"></div><p class="muted" style="font-size:13px;margin:14px 0 0">Lowest first. Days with nothing logged count as off plan. Tap a name to open.</p></div>
+  <h2>Details</h2>
+  <div class="card" style="padding:6px 14px"><table class="stack"><thead><tr><th>Client</th><th>7 days</th><th>28 days</th><th>Streak</th><th>Last logged</th><th>Most missed</th></tr></thead><tbody id="cmp"></tbody></table></div>
+ </section>
+</div></main>
+<nav class="tabbar" id="hnav"><div class="brand"><span class="brandmark"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><span>Diet tracker<small>Nutrition workspace</small></span></div><div class="nav-items">
+ <button data-h="list" aria-current="true"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg>Overview</button>
+ <button data-h="compare"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>Analytics</button>
+ <button data-help><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>How it works</button>
+</div></nav>
 </div>
 
-<!-- CLIENT DETAIL (the client's own page, and the trainer's view of one client) -->
+<!-- ============ ONE PERSON'S PLAN ============ -->
 <div id="detail" hidden>
-<style>
-#meals{list-style:none;margin:0;padding:0}
-.meal{border-bottom:1px solid var(--line);padding:16px 0 16px 14px;position:relative}
-.meal::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:2px;background:var(--line)}
-.meal[data-s=done]::before{background:var(--ok)}
-.meal[data-s=swap]::before{background:var(--acc)}
-.meal[data-s=miss]::before{background:var(--bad)}
-.lab{font-size:13px;font-weight:600;color:var(--mute)}
-.meal p{margin:2px 0 10px;font-weight:500}
-.st{display:flex;gap:6px;flex-wrap:wrap}
-.st button{flex:1;font-size:15px;font-weight:600;color:var(--mute)}
-.st button[aria-pressed=true][data-s=done]{background:var(--ok);border-color:var(--ok);color:#fff}
-.st button[aria-pressed=true][data-s=swap]{background:var(--acc);border-color:var(--acc);color:#1d1a17}
-.st button[aria-pressed=true][data-s=miss]{background:var(--bad);border-color:var(--bad);color:#fff}
-.ro .st button:not([aria-pressed=true]){opacity:.45}
-.meal .note{margin-top:10px}
-.notes{display:grid;gap:14px;margin-top:24px}
-.notes label{font-weight:600;font-size:14px;display:grid;gap:6px}
-.notes textarea{min-height:74px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dow{font-size:12px;color:var(--mute);text-align:center}
-.cell{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card);min-height:0;padding:0;display:grid;place-items:center;font-weight:600;font-size:15px}
-.cell.full{background:var(--ok);border-color:var(--ok);color:#fff}
-.cell.part{background:var(--acc);border-color:var(--acc);color:#1d1a17}
-.cell.low{background:var(--bad);border-color:var(--bad);color:#fff}
-.cell.fut{opacity:.3}
-.cell.sel{outline:3px solid var(--ink);outline-offset:1px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:12px 0 0}
-.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-.stats div{border-top:3px solid var(--band);padding-top:8px}
-.stats b{display:block;font-family:Archivo,sans-serif;font-size:30px;line-height:1.1}
-.stats span{font-size:13px;color:var(--mute)}
-.prow{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
-.prow .top{display:flex;gap:8px}
-.prow textarea{min-height:64px;resize:vertical}
-.prow .rm{flex:none;color:var(--bad)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.danger{color:var(--bad);margin-top:40px}
-.pview{list-style:none;margin:0;padding:0}
-.pview li{padding:12px 0;border-bottom:1px solid var(--line)}
-</style>
 <header class="band"><div class="wrap">
- <div class="topbar"><button class="link" id="back">‹ All clients</button><span></span><button class="link out">Sign out</button></div>
- <h1 id="dname">My diet plan</h1>
+ <div class="topbar"><div class="brand"><span class="brandmark"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><span>Diet tracker<small>Nutrition workspace</small></span></div>
+  <button class="ib" id="back" aria-label="All clients"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="sp"></span>
+  <button class="ib" data-help aria-label="How it works"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
+  <button class="ib theme-toggle" aria-label="Change colour theme" title="Change colour theme"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button><button class="ib txt out">Sign out</button>
+ </div>
+ <div id="date-label" class="date-label"></div><h1 id="dname">Hello</h1>
  <p class="sub" id="dsub"></p>
- <div class="dnav" id="dnav"><button id="prev" aria-label="Previous day">‹</button><span class="dlabel" id="dlabel"></span><button id="next" aria-label="Next day">›</button></div>
- <div class="prog"><div class="big"><span id="on">0</span><small id="of">/ 0 meals on plan</small></div><div class="bar"><i id="barfill"></i></div></div>
- <nav id="dtabs"><button data-v="day" aria-current="true">Day</button><button data-v="history">History</button><button data-v="plan">Plan</button></nav>
+ <div class="week" id="week"><button class="ib" id="pw" aria-label="Previous week"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="days" id="days"></div><button class="ib" id="nw" aria-label="Next week"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
 </div></header>
 
-<section id="v-day"><div class="wrap">
- <div class="status" id="dstatus"></div>
- <ol id="meals"></ol>
- <div class="notes">
-  <label><span id="lme">My note for the day</span><textarea id="n-me"></textarea></label>
-  <label id="coachwrap"><span>Coach's note</span><textarea id="n-coach"></textarea></label>
- </div>
-</div></section>
+<main><div class="wrap lift">
+ <!-- TODAY -->
+ <section id="v-day" class="day-layout">
+  <div class="card sum">
+   <div class="ring" id="dring"></div>
+   <div class="t"><h3 id="dtitle">Today's plan</h3><div class="muted" id="dline" style="font-size:14px"></div><div class="legend" id="legend"></div><div class="streak-label" id="daily-streak"></div></div>
+  </div>
+  <div class="status" id="dstatus" role="status"></div>
+  <div class="meal-panel"><div class="section-heading"><h2>Your meals</h2><span class="muted" id="remaining"></span></div><ol id="meals"></ol></div>
+  <aside class="notes-panel"><h2>Notes for the day</h2>
+  <div class="card notes">
+   <label><span id="lme">My note</span><textarea id="n-me"></textarea></label>
+   <label id="coachwrap"><span>Coach's note</span><textarea id="n-coach"></textarea></label>
+  </div></aside>
+ </section>
 
-<section id="v-history" hidden><div class="wrap">
- <h2>Last 4 weeks</h2>
- <div class="grid" id="dows"></div>
- <div class="grid" id="cal" style="margin-top:6px"></div>
- <div class="key"><span style="--c:var(--ok)">All meals on plan</span><span style="--c:var(--acc)">Most</span><span style="--c:var(--bad)">Half or fewer</span><span style="--c:var(--line)">Not logged</span></div>
- <div class="stats"><div><b id="s1">–</b><span>full days</span></div><div><b id="s2">–</b><span>on plan, 28 days</span></div><div><b id="s3">–</b><span>day streak</span></div></div>
- <p class="muted" style="font-size:14px">Tap a day to open it. Swapped meals count as on plan.</p>
-</div></section>
+ <!-- HISTORY -->
+ <section id="v-history" hidden>
+  <div class="kpis tiles"><div class="kpi"><b id="s1">–</b><span>full days, 4 weeks</span></div><div class="kpi"><b id="s2">–</b><span>meals on plan, 4 weeks</span></div><div class="kpi"><b id="s3">–</b><span>day streak</span></div></div>
+  <div class="history-layout"><section><h2>Last 14 days</h2>
+  <div class="card"><div class="chart-wrap"><div class="chart-axis"><span>100%</span><span>50%</span><span>0%</span></div><div class="bars" id="bars"></div></div><div class="key"><span style="--c:var(--ok)">All on plan</span><span style="--c:var(--acc)">Most</span><span style="--c:var(--bad)">Half or fewer</span></div></div></section>
+  <section><h2>Consistency calendar</h2>
+  <div class="card">
+   <div class="grid" id="dows"></div>
+   <div class="grid" id="cal" style="margin-top:6px"></div>
+   <div class="key"><span style="--c:var(--ok)">All meals on plan</span><span style="--c:var(--acc)">Most</span><span style="--c:var(--bad)">Half or fewer</span><span style="--c:var(--line)">Not logged</span></div>
+   <p class="muted" style="font-size:13px;margin:10px 0 0">Tap a day to open it. Swapped meals count as on plan.</p>
+  </div></section></div>
+ </section>
 
-<section id="v-plan" hidden><div class="wrap">
- <h2>Meal plan</h2>
- <div id="pedit">
-  <p class="muted" style="margin:0">Changes apply from the day you save. Past days keep their ticks.</p>
-  <div id="prows"></div>
-  <div class="acts"><button id="addm">+ Add meal</button><button id="reset">Discard changes</button><button id="savep" class="pri">Save plan</button></div>
-  <div class="acts" id="trow" style="margin-top:28px"><input id="tname" placeholder="Template name, e.g. Fat loss 1800 kcal" style="flex:1 1 220px"><button id="savet">Save as template</button></div>
-  <div class="muted" id="tmsg" style="font-size:14px;margin-top:6px"></div>
-  <button class="danger" id="rmclient">Remove this client</button>
- </div>
- <ol class="pview" id="pview"></ol>
-</div></section>
+ <!-- PLAN -->
+ <section id="v-plan" hidden>
+  <div id="pedit">
+   <div class="card"><p class="muted" id="phelp" style="margin:0 0 4px;font-size:14px">Edits update the current plan. Historical percentages use the current meal list.</p><div id="prows"></div>
+    <div class="btnrow editor-actions"><button id="addm"><span style="display:flex;align-items:center;gap:6px"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add meal</span></button><button id="reset">Discard changes</button><button id="savep" class="pri">Save plan</button></div>
+   </div>
+   <div class="card" id="trow" style="margin-top:12px">
+    <div class="btnrow"><input id="tname" placeholder="Template name, e.g. Fat loss 1800 kcal" style="flex:1 1 220px"><button id="savet">Save as template</button></div>
+    <div class="muted" id="tmsg" style="font-size:13px;margin-top:6px">Reuse this plan for other clients.</div>
+   </div>
+   <button class="danger" id="rmclient">Remove this client</button>
+  </div>
+  <div class="card" id="pview"><p class="muted" style="margin:0 0 4px;font-size:14px">Set by your coach. Ask them if anything needs changing.</p><div id="pvrows"></div></div>
+ </section>
+</div></main>
+<nav class="tabbar" id="dtabs"><div class="brand"><span class="brandmark"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/></svg></span><span>Diet tracker<small>Nutrition workspace</small></span></div><div class="nav-items">
+ <button data-v="day" aria-current="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Today</button>
+ <button data-v="history"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>Progress</button>
+ <button data-v="plan"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Plan</button>
+ <button data-help><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>How it works</button>
+</div></nav>
 </div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,deleteDoc,onSnapshot,collection,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* ===================== SETTINGS ===================== */
-// Trainer's Google account(s). Must match the list in firestore.rules.
-const TRAINERS = ['bantymasih16@gmail.com'];
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAvs-NkDEcd75niZ6H-ngsPVoUwaitgmgQ",
-  authDomain: "diet-tracker-422ff.firebaseapp.com",
-  projectId: "diet-tracker-422ff",
-  storageBucket: "diet-tracker-422ff.firebasestorage.app",
-  messagingSenderId: "827717897441",
-  appId: "1:827717897441:web:21fc794dc420951b17bba0"
-};
-
-// Standard plan offered when the trainer adds a new client.
-const TEMPLATE = [
-  {id:'m0',label:'Early morning',food:'Mixed dry fruits + 2 rice cakes + 2 spoons peanut butter'},
-  {id:'m1',label:'Meal 1 · Post-workout',food:'1.5 scoops protein + 1 banana'},
-  {id:'m2',label:'Meal 2 · Breakfast',food:'4 chila (rice, moong dal or besan) + 4 eggs (2 whole, 2 whites) + salad'},
-  {id:'m3',label:'Meal 3',food:'Coconut water, mosambi juice or orange juice'},
-  {id:'m4',label:'Meal 4 · Lunch',food:'100 g rice + 4 boiled eggs (2 whole, 2 whites) + dal + 200 g curd + sabzi (soya, rajma, chole or mix veg) + mixed salad'},
-  {id:'m5',label:'Meal 5 · Evening',food:'Protein salad (chole, boiled peanuts, sprouts, vegetables, mixed salad)'},
-  {id:'m6',label:'1 hour later',food:'1.5 scoops protein shake'},
-  {id:'m7',label:'Meal 6 · Dinner',food:'4 moong dal chila + sabzi or 100 g rice (paneer, soya, chole) + salad'}
-];
-/* ==================================================== */
-
-const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
-const TODAY=ymd(new Date()),START=add(TODAY,-60);
-const norm=e=>String(e||'').trim().toLowerCase();
-const cref=e=>doc(fs,'clients',e);
-const COL=()=>role==='solo'?'solo':'clients';   // solo users live in their own private collection
-const dref=e=>doc(fs,COL(),e);
-const canTick=()=>role==='client'||role==='solo';
-const canEditPlan=()=>role==='trainer'||role==='solo';
-const isTrainer=e=>TRAINERS.map(norm).includes(e);
-
-let role=null,meEmail='',subs=[],dsubs=[];
-let clients={},logs={},notes={};   // clients[email]={name,email,plan,created}; logs[email]={'date_mealId':{d,m,s,note}}
-let open=null,cur=TODAY,editing=null,templates={},pendingOpen=null;
-
-/* ---------- writes: one at a time per document ---------- */
-const q={};
-const dstatus=t=>{$('#dstatus').textContent=t||''};
-function put(path,data,okMsg){
-  const r=doc(fs,path);
-  q[path]=(q[path]||Promise.resolve())
-    .then(()=>data===null?deleteDoc(r):setDoc(r,data))
-    .then(()=>{if(okMsg)dstatus(okMsg)})
-    .catch(e=>dstatus('Could not save ('+(e.code||'error')+'). Check your connection.'));
-}
-
-/* ---------- metrics ---------- */
-function dayInfo(e,d){
-  const p=(clients[e]||{}).plan||[],L=logs[e]||{};let on=0,any=0;
-  for(const m of p){const r=L[d+'_'+m.id];if(r){any++;if(r.s!=='miss')on++}}
-  return{on,any,n:p.length,cls:!any?'':on===p.length?'full':on>p.length/2?'part':'low'};
-}
-// % of planned meals eaten on plan over the last `days` days, counted from when the client was added.
-// Past days with nothing logged count as 0; today only counts once something is logged.
-function pct(e,days){
-  const c=clients[e];if(!c)return null;const first=c.created||TODAY;let on=0,tot=0;
-  for(let i=0;i<days;i++){const d=add(TODAY,-i);if(d<first)break;const x=dayInfo(e,d);if(d===TODAY&&!x.any)continue;on+=x.on;tot+=x.n}
-  return tot?Math.round(on/tot*100):null;
-}
-function streak(e){let s=0,d=TODAY;if(dayInfo(e,d).cls!=='full')d=add(d,-1);while(d>=START&&dayInfo(e,d).cls==='full'){s++;d=add(d,-1)}return s}
-function lastLogged(e){let m='';for(const v of Object.values(logs[e]||{}))if(v.d>m)m=v.d;return m}
-function ago(d){if(!d)return'never';const n=Math.round((parse(TODAY)-parse(d))/864e5);return n===0?'today':n===1?'yesterday':n+' days ago'}
-function mostMissed(e){
-  const p=(clients[e]||{}).plan||[],L=logs[e]||{},c={},from=add(TODAY,-27);
-  for(const v of Object.values(L))if(v.s==='miss'&&v.d>=from)c[v.m]=(c[v.m]||0)+1;
-  let best=null;for(const m of p)if(c[m.id]&&(!best||c[m.id]>c[best.id]))best=m;
-  return best?best.label+' ('+c[best.id]+'×)':'–';
-}
-const needsAttention=e=>{const p=pct(e,7),l=lastLogged(e);return(p!==null&&p<60)||!l||l<add(TODAY,-1)};
-
-/* ---------- trainer home ---------- */
-function renderHome(){
-  const list=Object.values(clients).sort((a,b)=>a.name.localeCompare(b.name));
-  $('#hstatus').textContent=list.length?'':'No clients yet. Add one below.';
-  $('#clist').innerHTML=list.map(c=>{const p=pct(c.email,7),f=needsAttention(c.email);
-    return`<li><button class="crow" data-e="${esc(c.email)}"><span class="nm">${esc(c.name)}${f?'<span class="flag">needs attention</span>':''}</span><span class="pc">${p===null?'–':p+'%'}</span><span class="meta">${esc(c.email)} · streak ${streak(c.email)} · last logged ${ago(lastLogged(c.email))}</span><span class="mbar"><i style="width:${p||0}%"></i></span></button></li>`}).join('');
-  const ps=list.map(c=>pct(c.email,7)).filter(x=>x!==null);
-  $('#k1').textContent=list.length;
-  $('#k2').textContent=ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'–';
-  $('#k3').textContent=list.filter(c=>needsAttention(c.email)).length;
-  const rows=list.map(c=>({c,p7:pct(c.email,7),p28:pct(c.email,28)})).sort((a,b)=>(a.p7??-1)-(b.p7??-1));
-  $('#cmp').innerHTML=rows.map(({c,p7,p28})=>`<tr class="go" data-e="${esc(c.email)}"><td data-l="Client"><b>${esc(c.name)}</b></td><td class="n" data-l="7 days">${p7===null?'–':p7+'%'}</td><td class="n" data-l="28 days">${p28===null?'–':p28+'%'}</td><td class="n" data-l="Streak">${streak(c.email)}</td><td data-l="Last logged">${ago(lastLogged(c.email))}</td><td data-l="Most missed">${esc(mostMissed(c.email))}</td></tr>`).join('');
-  const sel=$('#asrc'),v=sel.value;
-  const ts=Object.entries(templates).sort((a,b)=>a[1].name.localeCompare(b[1].name));
-  sel.innerHTML='<option value="blank">Start with a blank plan</option><option value="std">Start from the standard plan</option>'
-    +(ts.length?'<optgroup label="Templates">'+ts.map(([id,t])=>`<option value="t:${esc(id)}">${esc(t.name)}</option>`).join('')+'</optgroup>':'')
-    +(list.length?'<optgroup label="Copy a client">'+list.map(c=>`<option value="c:${esc(c.email)}">Copy ${esc(c.name)}'s plan</option>`).join('')+'</optgroup>':'');
-  sel.value=[...sel.options].some(o=>o.value===v)?v:'blank';
-  $('#tlist').innerHTML=ts.length?ts.map(([id,t])=>`<li><span><b>${esc(t.name)}</b> <span class="muted">· ${(t.plan||[]).length} meals</span></span><button class="rm" data-t="${esc(id)}">Delete</button></li>`).join(''):'<li class="muted">No templates yet.</li>';
-}
-$('#tlist').addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=templates[b.dataset.t];
-  if(!t||!confirm('Delete template "'+t.name+'"? Clients already using it keep their plans.'))return;
-  try{await deleteDoc(doc(fs,'templates',b.dataset.t))}catch(err){alert('Could not delete ('+(err.code||'error')+').')}});
-$('#savet').onclick=async()=>{
-  const name=$('#tname').value.trim(),tm=$('#tmsg');if(!name){tm.textContent='Give the template a name first.';$('#tname').focus();return}
-  const plan=editing.filter(m=>m.label.trim()||m.food.trim()).map(m=>({id:m.id,label:m.label.trim(),food:m.food.trim()}));
-  if(!plan.length){tm.textContent='The plan is empty.';return}
-  try{await setDoc(doc(fs,'templates','t'+Date.now().toString(36)),{name,plan});$('#tname').value='';tm.textContent='Saved as template "'+name+'". It now shows when adding a client.'}
-  catch(err){tm.textContent='Could not save template ('+(err.code||'error')+').'}
-};
-function openPending(){const e=pendingOpen;pendingOpen=null;openClient(e);setTab('plan')}
-$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openClient(b.dataset.e)});
-$('#cmp').addEventListener('click',e=>{const r=e.target.closest('[data-e]');if(r)openClient(r.dataset.e)});
-$('#hnav').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;
-  $$('#hnav button').forEach(x=>x.setAttribute('aria-current',String(x===b)));
-  $('#h-list').hidden=b.dataset.h!=='list';$('#h-compare').hidden=b.dataset.h!=='compare'});
-$('#addf').addEventListener('submit',async e=>{
-  e.preventDefault();const name=$('#aname').value.trim(),email=norm($('#aemail').value),msg=$('#amsg');
-  if(!name||!email)return;
-  if(isTrainer(email)){msg.textContent="That's the trainer account. Use the client's own Google account.";return}
-  try{
-    if((await getDoc(cref(email))).exists()){msg.textContent=email+' is already a client.';return}
-    const src=$('#asrc').value;let base;
-    if(src.startsWith('t:'))base=(templates[src.slice(2)]||{}).plan;
-    else if(src.startsWith('c:'))base=(clients[src.slice(2)]||{}).plan;
-    else if(src==='std')base=TEMPLATE;
-    if(!base||!base.length)base=[{id:'m0',label:'Meal 1',food:''}];
-    const plan=base.map(m=>({...m}));
-    await setDoc(cref(email),{name,email,plan,created:TODAY});
-    $('#aname').value='';$('#aemail').value='';
-    msg.textContent=name+' added. Send them the link and ask them to sign in with '+email+'.';
-    pendingOpen=email;if(clients[email])openPending();
-  }catch(err){msg.textContent='Could not add client ('+(err.code||'error')+').'}
-});
-
-/* ---------- one client's page ---------- */
-function show(id){for(const s of ['home','detail'])$('#'+s).hidden=s!==id;window.scrollTo(0,0)}
-function openClient(e){
-  open=e;cur=TODAY;editing=null;notes={};dstatus('');$('#tmsg').textContent='';
-  dsubs.forEach(f=>f());dsubs=[];
-  dsubs.push(onSnapshot(query(collection(fs,COL(),e,'notes'),where('d','>=',START)),
-    s=>{const n={};for(const x of s.docs){const v=x.data();n[v.d+'_'+v.w]=v}notes=n;patchDay()},()=>{}));
-  show('detail');renderDetail();setTab('day');
-}
-function renderDetail(){
-  const c=clients[open];if(!c)return;const T=role==='trainer';
-  $('#back').hidden=!T;
-  $('#dname').textContent=T?c.name:'My diet plan';
-  $('#dsub').textContent=T?c.email:'Set by your coach · tick each meal as you go';
-  $('#detail').classList.toggle('ro',T);
-  $('#lme').textContent=T?c.name+"'s note":'My note for the day';
-  $('#n-me').readOnly=T;$('#n-coach').readOnly=!T;
-  $('#n-me').placeholder=T?'Nothing from '+c.name+' yet':'Energy, hunger, workout, anything off plan…';
-  $('#n-coach').placeholder=T?'Feedback for '+c.name:'Nothing from your coach yet';
-  const S=role==='solo';
-  if(S){$('#dsub').textContent='Your own plan · change it any time in the Plan tab'}
-  $('#coachwrap').hidden=S;$('#trow').hidden=!T;$('#rmclient').hidden=!T;
-  $('#pedit').hidden=!canEditPlan();$('#pview').hidden=canEditPlan();
-  renderDay();renderHist();renderPlan();
-}
-function renderDay(){
-  const c=clients[open];if(!c)return;const T=role==='trainer',dis=T?'disabled':'';
-  $('#dlabel').textContent=parse(cur).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+(cur===TODAY?' · Today':'');
-  $('#next').disabled=cur>=TODAY;$('#prev').disabled=cur<=START;
-  $('#meals').innerHTML=(c.plan||[]).map(m=>`<li class="meal" data-id="${esc(m.id)}"><span class="lab">${esc(m.label)}</span><p>${esc(m.food)}</p><div class="st"><button data-s="done" ${dis}>Done</button><button data-s="swap" ${dis}>Swapped</button><button data-s="miss" ${dis}>Missed</button></div><input class="note" placeholder="What did you have instead?" ${T?'readonly':''} hidden></li>`).join('');
-  patchDay();
-}
-function patchDay(){
-  if(!open)return;const L=logs[open]||{};let on=0;
-  for(const li of $$('.meal')){
-    const r=L[cur+'_'+li.dataset.id],s=r?r.s:'';li.dataset.s=s;
-    li.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===s)));
-    const inp=li.querySelector('.note');inp.hidden=s!=='swap';
-    if(document.activeElement!==inp)inp.value=r&&r.note||'';
-    if(s==='done'||s==='swap')on++;
-  }
-  const n=((clients[open]||{}).plan||[]).length;
-  $('#on').textContent=on;$('#of').textContent='/ '+n+' meals on plan';
-  $('#barfill').style.width=(n?on/n*100:0)+'%';
-  for(const w of ['me','coach']){const t=$('#n-'+w);if(document.activeElement!==t)t.value=(notes[cur+'_'+w]||{}).text||''}
-}
-$('#meals').addEventListener('click',e=>{
-  const b=e.target.closest('[data-s]');if(!b||!canTick())return;
-  const id=b.closest('.meal').dataset.id,k=cur+'_'+id,L=logs[open]||(logs[open]={}),old=L[k];
-  if(old&&old.s===b.dataset.s){delete L[k];put(COL()+'/'+open+'/log/'+k,null)}
-  else{const v={d:cur,m:id,s:b.dataset.s,note:old&&old.note||'',t:Date.now()};L[k]=v;put(COL()+'/'+open+'/log/'+k,v)}
-  patchDay();renderHist();
-  if(b.dataset.s==='swap'&&L[k])b.closest('.meal').querySelector('.note').focus();
-});
-$('#meals').addEventListener('change',e=>{
-  if(!e.target.classList.contains('note')||!canTick())return;
-  const id=e.target.closest('.meal').dataset.id,k=cur+'_'+id;
-  const v={d:cur,m:id,s:'swap',note:e.target.value.trim(),t:Date.now()};
-  (logs[open]||(logs[open]={}))[k]=v;put(COL()+'/'+open+'/log/'+k,v,'Note saved.');
-});
-for(const w of ['me','coach'])$('#n-'+w).addEventListener('change',e=>{
-  if((w==='me')!==canTick())return;
-  const k=cur+'_'+w,text=e.target.value.trim();
-  if(text){notes[k]={d:cur,w,text,t:Date.now()};put(COL()+'/'+open+'/notes/'+k,notes[k],'Note saved.')}
-  else{delete notes[k];put(COL()+'/'+open+'/notes/'+k,null)}
-});
-$('#prev').onclick=()=>{if(cur>START){cur=add(cur,-1);renderDay();renderHist()}};
-$('#next').onclick=()=>{if(cur<TODAY){cur=add(cur,1);renderDay();renderHist()}};
-$('#back').onclick=()=>{dsubs.forEach(f=>f());dsubs=[];open=null;show('home');renderHome()};
-
-$('#dows').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
-function renderHist(){
-  if(!open)return;const back=(parse(TODAY).getDay()+6)%7,first=add(TODAY,-(21+back));let h='',full=0;
-  for(let i=0;i<28;i++){
-    const d=add(first,i),fut=d>TODAY,x=fut?{cls:''}:dayInfo(open,d);if(x.cls==='full')full++;
-    h+=`<button class="cell ${x.cls}${fut?' fut':''}${d===cur?' sel':''}" data-d="${d}" ${fut?'disabled':''} aria-label="${parse(d).toDateString()}">${parse(d).getDate()}</button>`;
-  }
-  $('#cal').innerHTML=h;const p=pct(open,28);
-  $('#s1').textContent=full;$('#s2').textContent=p===null?'–':p+'%';$('#s3').textContent=streak(open);
-}
-$('#cal').addEventListener('click',e=>{const c=e.target.closest('[data-d]');if(!c||c.disabled)return;cur=c.dataset.d;setTab('day');renderDay();renderHist()});
-
-function renderPlan(){
-  const c=clients[open];if(!c)return;
-  $('#pview').innerHTML=(c.plan||[]).map(m=>`<li><span class="lab">${esc(m.label)}</span><div>${esc(m.food)}</div></li>`).join('');
-  if(canEditPlan()&&!editing){editing=(c.plan||[]).map(m=>({...m}));renderEditor()}
-}
-function renderEditor(){
-  $('#prows').innerHTML=editing.map((m,i)=>`<div class="prow" data-i="${i}"><div class="top"><input data-f="label" value="${esc(m.label)}" aria-label="Meal name"><button class="rm" aria-label="Remove meal">✕</button></div><textarea data-f="food" aria-label="Foods">${esc(m.food)}</textarea></div>`).join('');
-}
-$('#prows').addEventListener('input',e=>{const r=e.target.closest('.prow');if(r&&e.target.dataset.f)editing[+r.dataset.i][e.target.dataset.f]=e.target.value});
-$('#prows').addEventListener('click',e=>{if(!e.target.closest('.rm'))return;editing.splice(+e.target.closest('.prow').dataset.i,1);renderEditor()});
-$('#addm').onclick=()=>{editing.push({id:'m'+Date.now().toString(36),label:'New meal',food:''});renderEditor()};
-$('#reset').onclick=()=>{editing=clients[open].plan.map(m=>({...m}));renderEditor()};
-$('#savep').onclick=()=>{
-  const plan=editing.filter(m=>m.label.trim()||m.food.trim()).map(m=>({id:m.id,label:m.label.trim(),food:m.food.trim()}));
-  if(!plan.length)return;clients[open].plan=plan;
-  setDoc(dref(open),{plan},{merge:true}).then(()=>dstatus('Plan saved.')).catch(e=>dstatus('Could not save plan ('+(e.code||'error')+').'));
-  renderDay();renderHist();setTab('day');
-};
-$('#rmclient').onclick=async()=>{
-  const c=clients[open];if(!c||!confirm('Remove '+c.name+'? They will no longer see their plan.'))return;
-  try{await deleteDoc(cref(open));$('#back').click()}catch(e){dstatus('Could not remove ('+(e.code||'error')+').')}
-};
-function setTab(v){
-  for(const s of ['day','history','plan'])$('#v-'+s).hidden=s!==v;
-  $$('#dtabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v===v)));
-  $('#dnav').style.visibility=v==='day'?'visible':'hidden';
-}
-$('#dtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setTab(b.dataset.v)});
-
-/* ---------- sign-in and live data ---------- */
-$$('.out').forEach(b=>b.onclick=()=>signOut(auth));
-function gate(msg,btn,btn2){
-  $('#gate').hidden=false;$('#gmsg').textContent=msg;
-  for(const[g,b]of[[$('#gbtn'),btn],[$('#gbtn2'),btn2]]){g.hidden=!b;if(b){g.textContent=b[0];g.onclick=b[1]}}
-}
-const signIn=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>gate('Sign-in failed: '+(e.code||e.message),['Try again',signIn]));
-const out=['Sign out',()=>signOut(auth)];
-const STARTER=[{id:'m0',label:'Breakfast',food:''},{id:'m1',label:'Lunch',food:''},{id:'m2',label:'Evening snack',food:''},{id:'m3',label:'Dinner',food:''}];
-// A client (added by the trainer) wins; otherwise someone who started their own plan; otherwise offer to start one.
-async function pickMode(u){
-  const gen=authGen;let mode='';
-  try{if((await getDoc(cref(meEmail))).exists())mode='client';}catch(e){}
-  if(!mode){try{if((await getDoc(doc(fs,'solo',meEmail))).exists())mode='solo';}catch(e){}}
-  if(gen!==authGen)return;   // user changed while we were checking
-  if(!mode){
-    gate("You're not linked to a coach. If your coach is adding you, ask them to use "+meEmail+". Or track your diet on your own:",
-      ['Start my own plan',async()=>{
-        gate('Setting up your plan…');
-        try{await setDoc(doc(fs,'solo',meEmail),{name:u.displayName||meEmail,email:meEmail,plan:STARTER,created:TODAY});pickMode(u)}
-        catch(e){gate('Could not create your plan ('+(e.code||'error')+').',out)}
-      }],out);
-    return;
-  }
-  role=mode;let started=false;
-  subs.push(onSnapshot(dref(meEmail),s=>{
-    if(!s.exists()){if(!s.metadata.fromCache)gate(role==='client'?'Your coach removed your plan. Sign out and back in to start your own.':'Your plan was not found.',out);return}
-    const v=s.data();clients[meEmail]={name:v.name||meEmail,email:meEmail,plan:v.plan||[],created:v.created||TODAY};
-    $('#gate').hidden=true;
-    if(!started){started=true;subs.push(watchLogs(meEmail));openClient(meEmail);
-      if(role==='solo'&&!(v.plan||[]).some(m=>m.food))setTab('plan')}
-    else{renderDay();renderHist();renderPlan()}
-  },e=>gate('Could not load your plan ('+(e.code||'error')+').',out)));
-}
-function watchLogs(e){
-  return onSnapshot(query(collection(fs,COL(),e,'log'),where('d','>=',START)),s=>{
-    const n={};for(const x of s.docs){const v=x.data();n[v.d+'_'+v.m]=v}logs[e]=n;
-    if(role==='trainer'&&!open)renderHome();
-    if(open===e){patchDay();renderHist()}
-  },()=>{});
-}
-
-let authGen=0;
-onAuthStateChanged(auth,u=>{
-  authGen++;
-  subs.forEach(f=>f());dsubs.forEach(f=>f());subs=[];dsubs=[];
-  clients={};logs={};notes={};templates={};open=null;editing=null;pendingOpen=null;
-  if(!u){$('#home').hidden=true;$('#detail').hidden=true;gate('Sign in to see your diet plan.',['Sign in with Google',signIn]);return}
-  meEmail=norm(u.email);role=null;gate('Loading…');
-
-  if(isTrainer(meEmail)){
-    role='trainer';const logSubs={};
-    subs.push(onSnapshot(collection(fs,'clients'),s=>{
-      const n={};for(const x of s.docs){const v=x.data();n[x.id]={name:v.name||x.id,email:x.id,plan:v.plan||[],created:v.created||TODAY}}
-      for(const e in n)if(!logSubs[e])logSubs[e]=watchLogs(e);
-      for(const e in logSubs)if(!n[e]){logSubs[e]();delete logSubs[e];delete logs[e]}
-      clients=n;$('#gate').hidden=true;
-      if(pendingOpen&&clients[pendingOpen]){openPending();return}
-      if(open&&!clients[open]){$('#back').click();return}
-      if(open){renderDay();renderHist();renderPlan()}else{show('home');renderHome()}
-    },e=>gate('Could not load clients ('+(e.code||'error')+'). Check that the trainer email is in the Firestore rules.',out)));
-    subs.push(()=>Object.values(logSubs).forEach(f=>f()));
-    subs.push(onSnapshot(collection(fs,'templates'),s=>{const n={};for(const x of s.docs)n[x.id]=x.data();templates=n;if(!open)renderHome()},()=>{}));
-  }else{
-    pickMode(u);
-  }
-});
-</script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
